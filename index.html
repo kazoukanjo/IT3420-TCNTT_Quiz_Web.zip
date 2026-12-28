@@ -72,7 +72,7 @@
         </div>
         <div class="quiz-meta">
           <div class="timer-box hidden" id="timerBox">⏱ <span id="timerText">45:00</span></div>
-          <button class="btn btn-outline btn-sm" id="btnRegenSet" title="Sinh lại bộ câu hỏi với số liệu ngẫu nhiên mới">🔄 Đổi số liệu / Đề mới</button>
+          <button class="btn btn-outline btn-sm hidden" id="btnRegenSet" title="Tạo bộ đề thi thử ngẫu nhiên mới">🔄 Tạo đề thi mới</button>
           <button class="btn btn-primary btn-sm hidden" id="btnSubmitExam">Nộp bài thi</button>
         </div>
       </div>
@@ -84,6 +84,7 @@
               <span class="q-badge" id="qNumber">Câu 1 / 10</span>
               <span class="q-tag" id="qTypeTag">Dạng bài</span>
               <span class="q-source" id="qSourceTag">Đề thi</span>
+              <span class="q-drill hidden" id="qDrillTag">Lần 1</span>
             </div>
             <div id="qText" class="q-text"></div>
             <div id="qDiagram" class="q-diagram hidden"></div>
@@ -99,6 +100,7 @@
 
             <div class="q-actions">
               <button class="btn btn-primary" id="btnCheckAnswer">Kiểm tra đáp án</button>
+              <button class="btn btn-accent hidden" id="btnRegenQuestion" title="Giữ nguyên dạng câu này và đổi số liệu mới để luyện thêm">🔄 Đổi số liệu câu này</button>
               <button class="btn btn-outline hidden" id="btnNextQuestion">Câu tiếp theo →</button>
               <button class="btn btn-ghost" id="btnFlag">🚩 Đánh dấu</button>
             </div>
