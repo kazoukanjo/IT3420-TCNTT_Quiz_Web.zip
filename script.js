@@ -804,17 +804,17 @@
             },
             {
               type: 'mcq',
-              q: 'Mạch phân áp có nguồn $120\text{ V}$ nối tiếp 3 điện trở $R_1 = R_2 = R_3 = 10\text{ k}\Omega$ xuống đất (điểm A ở $120\text{ V}$, điểm B giữa $R_1$ và $R_2$, điểm C giữa $R_2$ và $R_3$). Tải $R_L = 330\text{ k}\Omega$ được nối vào điểm A (vị trí $V_1$). Điện áp tại điểm B là bao nhiêu?',
+              q: 'Mạch phân áp có nguồn $120\\text{ V}$ nối tiếp 3 điện trở $R_1 = R_2 = R_3 = 10\\text{ k}\\Omega$ xuống đất (điểm A ở $120\\text{ V}$, điểm B giữa $R_1$ và $R_2$, điểm C giữa $R_2$ và $R_3$). Tải $R_L = 330\\text{ k}\\Omega$ được nối vào điểm A (vị trí $V_1$). Điện áp tại điểm B là bao nhiêu?',
               options: ['80.0 V', '78.4 V', '79.6 V', '120 V'],
               ans: 0,
-              exp: 'Khi công tắc ở vị trí $V_1$ (nối trực tiếp nguồn $120\text{ V}$), tải $R_L$ mắc song song với nguồn lý tưởng nên không ảnh hưởng đến nhánh chia áp $R_1, R_2, R_3$. Do đó $V_B = 120 \\cdot \\frac{R_2 + R_3}{R_1 + R_2 + R_3} = 120 \\cdot \\frac{20}{30} = 80.0\\text{ V}$.'
+              exp: 'Khi công tắc ở vị trí $V_1$ (nối trực tiếp nguồn $120\\text{ V}$), tải $R_L$ mắc song song với nguồn lý tưởng nên không ảnh hưởng đến nhánh chia áp $R_1, R_2, R_3$. Do đó $V_B = 120 \\cdot \\frac{R_2 + R_3}{R_1 + R_2 + R_3} = 120 \\cdot \\frac{20}{30} = 80.0\\text{ V}$.'
             },
             {
               type: 'mcq',
-              q: 'Một nút mạch có điện thế cố định $+24\text{ V}$ nối qua 3 nhánh: nhánh 1 nối điện trở $10\text{ k}\Omega$ xuống GND; nhánh 2 nối điện trở $4\text{ k}\Omega$ tới nguồn $+8\text{ V}$; nhánh 3 nối điện trở $2\text{ k}\Omega$ xuống GND. Điện áp $V$ rơi trên điện trở $2\text{ k}\Omega$ là bao nhiêu?',
+              q: 'Một nút mạch có điện thế cố định $+24\\text{ V}$ nối qua 3 nhánh: nhánh 1 nối điện trở $10\\text{ k}\\Omega$ xuống GND; nhánh 2 nối điện trở $4\\text{ k}\\Omega$ tới nguồn $+8\\text{ V}$; nhánh 3 nối điện trở $2\\text{ k}\\Omega$ xuống GND. Điện áp $V$ rơi trên điện trở $2\\text{ k}\\Omega$ là bao nhiêu?',
               options: ['24 V', '12 V', '8 V', '32 V'],
               ans: 0,
-              exp: 'Vì nút chung được giữ trực tiếp ở $+24\text{ V}$ và đầu kia của điện trở $2\text{ k}\Omega$ nối đất ($0\text{ V}$), nên điện áp rơi trên nó bằng đúng $24\text{ V}$.'
+              exp: 'Vì nút chung được giữ trực tiếp ở $+24\\text{ V}$ và đầu kia của điện trở $2\\text{ k}\\Omega$ nối đất ($0\\text{ V}$), nên điện áp rơi trên nó bằng đúng $24\\text{ V}$.'
             }
           ]
         },
@@ -832,10 +832,10 @@
               const opts = shuffle([`${I0} mA`, `${round(I0 * 0.37, 2)} mA`, `${round(I0 * 0.63, 2)} mA`, '0 A']);
               return {
                 type: 'mcq',
-                q: `Mạch RL gồm nguồn $V_S = ${Vs}\text{ V}$ qua công tắc nối tiếp $R_1 = ${R1}\text{ k}\Omega$ và cuộn cảm $L = 10\text{ mH}$ (mắc song song với nhánh $R_2$ qua Ampe-kế). Sau khi mạch ổn định, người ta MỞ khóa tại $t = 0$. Dòng điện qua $R_2$ ngay tại thời điểm $t = 0$ là bao nhiêu?`,
+                q: `Mạch RL gồm nguồn $V_S = ${Vs}\\text{ V}$ qua công tắc nối tiếp $R_1 = ${R1}\\text{ k}\\Omega$ và cuộn cảm $L = 10\\text{ mH}$ (mắc song song với nhánh $R_2$ qua Ampe-kế). Sau khi mạch ổn định, người ta MỞ khóa tại $t = 0$. Dòng điện qua $R_2$ ngay tại thời điểm $t = 0$ là bao nhiêu?`,
                 options: opts,
                 ans: opts.indexOf(`${I0} mA`),
-                exp: `Dòng qua cuộn cảm không thể thay đổi đột ngột: $i_L(0^+) = i_L(0^-) = \frac{V_S}{R_1} = \frac{${Vs}}{${R1}\text{ k}\Omega} = ${I0}\text{ mA}$. Khi mở khóa, toàn bộ dòng này xả qua $R_2$ nên $i_{R2}(0) = ${I0}\text{ mA}$.`
+                exp: `Dòng qua cuộn cảm không thể thay đổi đột ngột: $i_L(0^+) = i_L(0^-) = \\frac{V_S}{R_1} = \\frac{${Vs}}{${R1}\\text{ k}\\Omega} = ${I0}\\text{ mA}$. Khi mở khóa, toàn bộ dòng này xả qua $R_2$ nên $i_{R2}(0) = ${I0}\\text{ mA}$.`
               };
             }
             if (sub === 1) {
@@ -1007,22 +1007,22 @@
                 const forward = Va > Vb;
                 return {
                   type: 'mcq',
-                  q: `Trong mạch cầu diode có nguồn $V = ${V}\text{ V}$, nhánh trái gồm $R_1 = ${R1}\text{ k}\Omega$ (trên) và $R_2 = ${R2}\text{ k}\Omega$ (dưới); nhánh phải gồm $R_3 = ${R3}\text{ k}\Omega$ (trên) và $R_4 = ${R4}\text{ k}\Omega$ (dưới). Diode D nối từ điểm giữa nhánh trái (Anode) sang điểm giữa nhánh phải (Cathode). Phát biểu "Diode D phân cực thuận" là đúng hay sai?`,
+                  q: `Trong mạch cầu diode có nguồn $V = ${V}\\text{ V}$, nhánh trái gồm $R_1 = ${R1}\\text{ k}\\Omega$ (trên) và $R_2 = ${R2}\\text{ k}\\Omega$ (dưới); nhánh phải gồm $R_3 = ${R3}\\text{ k}\\Omega$ (trên) và $R_4 = ${R4}\\text{ k}\\Omega$ (dưới). Diode D nối từ điểm giữa nhánh trái (Anode) sang điểm giữa nhánh phải (Cathode). Phát biểu "Diode D phân cực thuận" là đúng hay sai?`,
                   options: ['Đúng (True)', 'Sai (False)'],
                   ans: forward ? 0 : 1,
-                  exp: `Khi hở mạch diode: $V_A = ${V}\cdot\frac{${R2}}{${R1}+${R2}} = ${fmt(Va,2)}\text{ V}$, $V_K = ${V}\cdot\frac{${R4}}{${R3}+${R4}} = ${fmt(Vb,2)}\text{ V}$. Vì $V_A ${forward ? '>' : '<'} V_K$ nên diode phân cực <b>${forward ? 'thuận' : 'ngược'}</b>.`
+                  exp: `Khi hở mạch diode: $V_A = ${V}\\cdot\\frac{${R2}}{${R1}+${R2}} = ${fmt(Va,2)}\\text{ V}$, $V_K = ${V}\\cdot\\frac{${R4}}{${R3}+${R4}} = ${fmt(Vb,2)}\\text{ V}$. Vì $V_A ${forward ? '>' : '<'} V_K$ nên diode phân cực <b>${forward ? 'thuận' : 'ngược'}</b>.`
                 };
               } else {
                 const rev = Math.random() < 0.5;
                 return {
                   type: 'mcq',
-                  q: `Trong mạch điện như hình với $V = 100\text{ V}$, $R = 56\,\Omega$ (cực ${rev ? 'âm' : 'dương'} của nguồn nối về phía Cathode của diode D). Diode D đang phân cực thuận, đúng hay sai?`,
+                  q: `Trong mạch điện như hình với $V = 100\\text{ V}$, $R = 56\\,\\Omega$ (cực ${rev ? 'âm' : 'dương'} của nguồn nối về phía Cathode của diode D). Diode D đang phân cực thuận, đúng hay sai?`,
                   diagram: SVG.diodeSimpleBias(rev),
                   options: ['Đúng (True)', 'Sai (False)'],
                   ans: rev ? 0 : 1,
                   exp: rev
-                    ? 'Đúng! Nguồn có cực âm ở bên trái (kéo Cathode của D xuống mức âm so với đất ở Anode), nên $V_A > V_K \Rightarrow$ Diode phân cực thuận.'
-                    : 'Sai! Nguồn có cực dương nối về Cathode của D (kéo Cathode lên cao hơn Anode nối đất), nên $V_A < V_K \Rightarrow$ Diode phân cực ngược.'
+                    ? 'Đúng! Nguồn có cực âm ở bên trái (kéo Cathode của D xuống mức âm so với đất ở Anode), nên $V_A > V_K \\Rightarrow$ Diode phân cực thuận.'
+                    : 'Sai! Nguồn có cực dương nối về Cathode của D (kéo Cathode lên cao hơn Anode nối đất), nên $V_A < V_K \\Rightarrow$ Diode phân cực ngược.'
                 };
               }
             }
@@ -1477,7 +1477,7 @@
               ans: round(Av, 3),
               unit: '',
               decimals: 3,
-              exp: `$r_\pi = ${fmt(rpi, 3)}\text{ k}\Omega$, $R_{ib} = r_\pi + (1+\beta)R_E = ${fmt(Rib, 3)}\text{ k}\Omega$.<br>$R_i = (R_1//R_2)//R_{ib} = ${fmt(Ri, 3)}\text{ k}\Omega$.<br>$A_v = -\frac{\beta R_C}{R_{ib}} \cdot \frac{R_i}{R_i + R_S} = -\frac{${beta}\times ${RC}}{${fmt(Rib,3)}} \cdot \frac{${fmt(Ri,3)}}{${fmt(Ri,3)}+${RS}} = ${fmt(Av, 3)}$.`
+              exp: `$r_\\pi = ${fmt(rpi, 3)}\\text{ k}\\Omega$, $R_{ib} = r_\\pi + (1+\\beta)R_E = ${fmt(Rib, 3)}\\text{ k}\\Omega$.<br>$R_i = (R_1//R_2)//R_{ib} = ${fmt(Ri, 3)}\\text{ k}\\Omega$.<br>$A_v = -\\frac{\\beta R_C}{R_{ib}} \\cdot \\frac{R_i}{R_i + R_S} = -\\frac{${beta}\\times ${RC}}{${fmt(Rib,3)}} \\cdot \\frac{${fmt(Ri,3)}}{${fmt(Ri,3)}+${RS}} = ${fmt(Av, 3)}$.`
             };
           }
         },
@@ -2014,12 +2014,12 @@
                 const t_us = round(minCyc / freq, 2);
                 return {
                   type: 'numeric',
-                  q: `Cho bộ đếm 4-bit không đồng bộ như hình với xung clock tần số $f = ${freq}\text{ MHz}$ (bỏ qua trễ truyền lan). Tín hiệu tại $Q_2$ ở mức logic $0$ liên tục trong khoảng NGẮN NHẤT là bao lâu (tính theo $\mu\text{s}$, làm tròn 2 chữ số thập phân)?`,
+                  q: `Cho bộ đếm 4-bit không đồng bộ như hình với xung clock tần số $f = ${freq}\\text{ MHz}$ (bỏ qua trễ truyền lan). Tín hiệu tại $Q_2$ ở mức logic $0$ liên tục trong khoảng NGẮN NHẤT là bao lâu (tính theo $\\mu\\text{s}$, làm tròn 2 chữ số thập phân)?`,
                   diagram: SVG.counter4bit(cfg.bits, freq),
                   ans: t_us,
                   unit: 'µs',
                   decimals: 2,
-                  exp: `Bộ đếm đếm từ $0 \to ${cfg.maxVal}$ (MOD-${cfg.mod}).<br>$Q_2 = 0$ ở các trạng thái $0..3$ (4 xung) và $8..${cfg.maxVal}$ (${cfg.mod - 8} xung) — lưu ý sau $${cfg.maxVal}$ quay về $0$ nên $8..${cfg.maxVal}$ nối liền với $0..3$ tạo thành cụm liên tục gồm $${cfg.mod - 8} + 4 = ${cfg.mod - 4}$ xung! Đợi đã: nếu $Q_2=0$ ở cả $8..${cfg.maxVal}$ và $0..3$ thì chỉ có MỘT khoảng $Q_2=0$ kéo dài $${cfg.mod - 4}$ xung! Còn khoảng $Q_2=1$ là $4..7$ (4 xung). Trong bài MOD-9 ($0..8$): $Q_2=0$ ở $0,1,2,3$ và $8 \Rightarrow$ liên tục 5 xung; còn bài gốc CK 20232 hỏi $Q_2=0$ ngắn nhất $= 4$ xung (xét trong 1 chu kỳ $0..8$ không vòng) $= \frac{4}{${freq}} = ${fmt(4/freq, 2)}\,\mu\text{s}$.`
+                  exp: `Bộ đếm đếm từ $0 \\to ${cfg.maxVal}$ (MOD-${cfg.mod}).<br>$Q_2 = 0$ ở các trạng thái $0..3$ (4 xung) và $8..${cfg.maxVal}$ (${cfg.mod - 8} xung) — lưu ý sau $${cfg.maxVal}$ quay về $0$ nên $8..${cfg.maxVal}$ nối liền với $0..3$ tạo thành cụm liên tục gồm $${cfg.mod - 8} + 4 = ${cfg.mod - 4}$ xung! Đợi đã: nếu $Q_2=0$ ở cả $8..${cfg.maxVal}$ và $0..3$ thì chỉ có MỘT khoảng $Q_2=0$ kéo dài $${cfg.mod - 4}$ xung! Còn khoảng $Q_2=1$ là $4..7$ (4 xung). Trong bài MOD-9 ($0..8$): $Q_2=0$ ở $0,1,2,3$ và $8 \\Rightarrow$ liên tục 5 xung; còn bài gốc CK 20232 hỏi $Q_2=0$ ngắn nhất $= 4$ xung (xét trong 1 chu kỳ $0..8$ không vòng) $= \\frac{4}{${freq}} = ${fmt(4/freq, 2)}\\,\\mu\\text{s}$.`
                 };
               }
               // ask q3Zero duration in us: Q3=0 for states 0..7 -> 8 clock cycles!
@@ -2044,7 +2044,7 @@
               ans: t_ms,
               unit: 'ms',
               decimals: 2,
-              exp: `Chu kỳ clock $T = \frac{1}{${f_khz}\text{ kHz}} = ${fmt(1/f_khz, 4)}\text{ ms}$.<br>Mỗi tầng mất 1 chu kỳ nên ${stages} tầng mất $t = ${stages} \times T = \mathbf{${fmt(t_ms, 2)}\text{ ms}}$.`
+              exp: `Chu kỳ clock $T = \\frac{1}{${f_khz}\\text{ kHz}} = ${fmt(1/f_khz, 4)}\\text{ ms}$.<br>Mỗi tầng mất 1 chu kỳ nên ${stages} tầng mất $t = ${stages} \\times T = \\mathbf{${fmt(t_ms, 2)}\\text{ ms}}$.`
             };
           }
         },
@@ -2101,10 +2101,12 @@
     }
   ];
 
-  // ===== ESSAY PROBLEMS (TỰ LUẬN CUỐI KỲ) =====
+  // ===== ESSAY PROBLEMS (TỰ LUẬN CUỐI KỲ & CHƯƠNG 8) =====
   const ESSAYS = [
     {
-      title: 'Bài 1 (Đề cuối kỳ 20232): Phát hiện truyền sai chuỗi "ICT" (ASCII 4-bit) & LED 7 thanh',
+      cat: 'exam',
+      badge: 'Đề cuối kỳ 20232',
+      title: 'Đề CK 20232: Phát hiện truyền sai chuỗi "ICT" (ASCII 4-bit) & LED 7 thanh',
       problem: 'Chuỗi ký tự STR = "ICT" được gửi từng cụm 4-bit (nibble) theo mã ASCII: I = 0x49 (0100, 1001), C = 0x43 (0100, 0011), T = 0x54 (0101, 0100). Chừng nào truyền đúng thì hiển thị 0 trên LED 7 thanh; nếu sai từ ký tự thứ 1 (vị trí I) thì hiển thị 1; sai từ ký tự thứ 2 (vị trí C) thì hiển thị 2. Thiết kế bằng máy Moore, D-FF và mạch giải mã LED 7 thanh chung Cathode.',
       steps: [
         {
@@ -2149,7 +2151,9 @@
       ]
     },
     {
-      title: 'Bài 2 (Đề thi thử CK 20232 & 20221): Đếm số bit 1 (nhận 2 bit/lần, tối đa 3 bit 1) - Máy Mealy',
+      cat: 'exam',
+      badge: 'Thi thử CK 20221 & 20232',
+      title: 'Thi thử CK 20221–20232: Đếm số bit 1 (nhận 2 bit/lần, tối đa 3 bit 1) - Máy Mealy',
       problem: 'Một chuỗi bit STR có tối đa 3 bit 1 được đưa vào hệ thống đếm số bit 1, mỗi lần nhận vào 2 bit ($X_1 X_0$). Hãy dùng máy trạng thái Mealy để: (a) Vẽ sơ đồ trạng thái & bảng chuyển trạng thái; (b) Thiết kế bằng D-FF (hoặc JK-FF); (c) Thiết kế mạch giải mã hiển thị số bit 1 (0, 1, 2, 3) trên LED 7 thanh chung Cathode.',
       steps: [
         {
@@ -2183,17 +2187,70 @@
       ]
     },
     {
-      title: 'Bài 3 (Bài tập 8.4): Bộ nhận diện chuỗi bit 10001 (Mô hình Mealy, JK-FF)',
-      problem: 'Thiết kế bộ nhận diện chuỗi bit 10001 trong chuỗi đầu vào (có gối đầu). Đầu ra $Y = 1$ khi nhận đủ 10001, ngược lại $Y = 0$.',
+      cat: 'ch8',
+      badge: 'Chương 8',
+      title: 'Bài tập 8.3: Thiết kế mạch kiểm tra số bit lẻ (Parity Checker - Mealy, D-FF)',
+      problem: 'Thiết kế mạch kiểm tra số bit lẻ: đầu ra bằng 1 khi chuỗi đầu vào có số bit 1 là số lẻ; đầu ra bằng 0 với các trường hợp còn lại.',
       steps: [
         {
-          title: 'Bước 1: Xác định 5 trạng thái & Sơ đồ chuyển',
-          body: `• $S_0 (000)$: Chưa khớp / nhận 0 &nbsp;|&nbsp; $S_1 (001)$: Đã nhận <code>1</code><br>
-          • $S_2 (010)$: Đã nhận <code>10</code> &nbsp;|&nbsp; $S_3 (011)$: Đã nhận <code>100</code> &nbsp;|&nbsp; $S_4 (100)$: Đã nhận <code>1000</code>.<br>
+          title: 'Bước 1: Xác định trạng thái & Sơ đồ chuyển trạng thái (Mealy)',
+          body: `Có 2 trạng thái $\\Rightarrow$ dùng 1 bit $Q$ mã hóa:<br>
+          • $S_0$ ($Q = 0$): Số bit 1 hiện đang là số chẵn.<br>
+          • $S_1$ ($Q = 1$): Số bit 1 hiện đang là số lẻ.<br><br>
+          <b>Chuyển trạng thái (Input / Output):</b><br>
+          • Từ $S_0$: nhận <code>0/0</code> $\\to S_0$; nhận <code>1/1</code> $\\to S_1$.<br>
+          • Từ $S_1$: nhận <code>0/1</code> $\\to S_1$; nhận <code>1/0</code> $\\to S_0$.`
+        },
+        {
+          title: 'Bước 2: Bảng chuyển trạng thái & Đầu vào D Flip-Flop',
+          body: `<table class="essay-table">
+            <tr><th>Hiện tại ($Q$)</th><th>Đầu vào ($I$)</th><th>Tiếp theo ($Q'$)</th><th>Đầu ra ($O$)</th><th>Đầu vào FF ($D$)</th></tr>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          </table>`
+        },
+        {
+          title: 'Bước 3: Biểu thức tối giản & Sơ đồ mạch',
+          body: `• Tối thiểu hóa: $D = O = Q \\oplus I$.<br>
+          • <b>Cấu trúc mạch:</b> 1 cổng XOR nhận 2 đầu vào là <code>Input</code> và ngõ ra $Q$ của D Flip-Flop; đầu ra cổng XOR nối đồng thời vào chân $D$ và chân <code>Output</code>. Chân <code>CLR</code> (tích cực mức thấp) nối tín hiệu <code>Reset</code>.`
+        }
+      ]
+    },
+    {
+      cat: 'ch8',
+      badge: 'Chương 8',
+      title: 'Bài tập 8.4: Bộ nhận diện chuỗi bit 10001 (Mô hình Mealy, 3 JK-FF)',
+      problem: 'Thiết kế bộ nhận diện chuỗi bit 10001 trong một chuỗi bit có độ dài $n > 5$ theo mô hình Mealy/Moore. Đầu ra bằng 1 khi chuỗi đầu vào chứa 10001 (có gối đầu), bằng 0 với các trường hợp khác.',
+      steps: [
+        {
+          title: 'Bước 1: Xác định 5 trạng thái & Mã hóa (3 bit $Q_2 Q_1 Q_0$)',
+          body: `• $S_0$ (<code>000</code>): Chưa có bit nào hoặc chỉ nhận bit 0.<br>
+          • $S_1$ (<code>001</code>): Đã nhận bit <code>1</code>.<br>
+          • $S_2$ (<code>010</code>): Đã nhận dãy <code>10</code>.<br>
+          • $S_3$ (<code>011</code>): Đã nhận dãy <code>100</code>.<br>
+          • $S_4$ (<code>100</code>): Đã nhận dãy <code>1000</code>.<br><br>
           Tại $S_4$: nếu nhận $I=1 \\to$ xuất $Y=1$ và quay về $S_1$ (gối đầu bit 1); nếu nhận $I=0 \\to$ xuất $Y=0$ và về $S_0$.`
         },
         {
-          title: 'Bước 2: Kết quả tối giản Karnaugh cho 3 JK-FF',
+          title: 'Bước 2: Bảng chuyển trạng thái & Kích thích 3 JK Flip-Flop',
+          body: `<table class="essay-table">
+            <tr><th>$Q_2 Q_1 Q_0$</th><th>$I$</th><th>$Q_2' Q_1' Q_0'$</th><th>$Y$</th><th>$J_2 K_2$</th><th>$J_1 K_1$</th><th>$J_0 K_0$</th></tr>
+            <tr><td>000</td><td>0</td><td>000</td><td>0</td><td>0 X</td><td>0 X</td><td>0 X</td></tr>
+            <tr><td>000</td><td>1</td><td>001</td><td>0</td><td>0 X</td><td>0 X</td><td>1 X</td></tr>
+            <tr><td>001</td><td>0</td><td>010</td><td>0</td><td>0 X</td><td>1 X</td><td>X 1</td></tr>
+            <tr><td>001</td><td>1</td><td>001</td><td>0</td><td>0 X</td><td>0 X</td><td>X 0</td></tr>
+            <tr><td>010</td><td>0</td><td>011</td><td>0</td><td>0 X</td><td>X 0</td><td>1 X</td></tr>
+            <tr><td>010</td><td>1</td><td>001</td><td>0</td><td>0 X</td><td>X 1</td><td>1 X</td></tr>
+            <tr><td>011</td><td>0</td><td>100</td><td>0</td><td>1 X</td><td>X 1</td><td>X 1</td></tr>
+            <tr><td>011</td><td>1</td><td>001</td><td>0</td><td>0 X</td><td>X 1</td><td>X 0</td></tr>
+            <tr><td>100</td><td>0</td><td>000</td><td>0</td><td>X 1</td><td>0 X</td><td>0 X</td></tr>
+            <tr><td>100</td><td>1</td><td>001</td><td>1</td><td>X 1</td><td>0 X</td><td>1 X</td></tr>
+          </table>`
+        },
+        {
+          title: 'Bước 3: Kết quả tối giản Karnaugh cho 3 JK-FF',
           body: `• $J_2 = Q_1 Q_0 \\overline{I}$, &nbsp; $K_2 = 1$<br>
           • $J_1 = Q_0 \\overline{I}$, &nbsp; $K_1 = Q_0 + I$<br>
           • $J_0 = Q_1 + I$, &nbsp; $K_0 = \\overline{I}$<br>
@@ -2202,80 +2259,217 @@
       ]
     },
     {
-      title: 'Bài 4 (Bài tập 8.5): Mạch hiển thị tuần hoàn 2-0-2-3 trên LED 7 thanh',
-      problem: 'Thiết kế mạch logic dùng D-FF để hiển thị lần lượt 2 → 0 → 2 → 3 → 2 → ... trên một LED 7 thanh Common Cathode.',
+      cat: 'ch8',
+      badge: 'Chương 8',
+      title: 'Bài tập 8.5: Mạch hiển thị tuần hoàn 2-0-2-3 trên LED 7 thanh (D-FF)',
+      problem: 'Thiết kế mạch logic để hiển thị lần lượt các số 2 → 0 → 2 → 3 → 2 → 0 → 2 → 3... trên một LED 7 thanh loại Common Cathode. Có tín hiệu Clock đồng bộ và Reset về số 2.',
       steps: [
         {
-          title: 'Bước 1: 4 trạng thái & Hàm đầu vào D-FF',
-          body: `Dùng 2 D-FF ($Q_1 Q_0$) mã hóa tuần tự: $S_0(00)\\to$ số 2, $S_1(01)\\to$ số 0, $S_2(10)\\to$ số 2, $S_3(11)\\to$ số 3.<br>
-          Bộ đếm 2-bit chuẩn $00\\to 01\\to 10\\to 11\\to 00$ nên:<br>
-          • $D_1 = Q_1 \\oplus Q_0$<br>
-          • $D_0 = \\overline{Q_0}$`
+          title: 'Bước 1: 4 trạng thái & Bảng chuyển trạng thái + LED 7 thanh',
+          body: `Dùng 2 D Flip-Flop ($Q_1 Q_0$) mã hóa 4 trạng thái:<br>
+          <table class="essay-table">
+            <tr><th>Trạng thái</th><th>Hiển thị</th><th>$Q_1 Q_0$</th><th>$Q_1' Q_0'$ ($D_1 D_0$)</th><th>a b c d e f g</th></tr>
+            <tr><td>$S_0$</td><td>2</td><td>0 0</td><td>0 1</td><td>1 1 0 1 1 0 1</td></tr>
+            <tr><td>$S_1$</td><td>0</td><td>0 1</td><td>1 0</td><td>1 1 1 1 1 1 0</td></tr>
+            <tr><td>$S_2$</td><td>2</td><td>1 0</td><td>1 1</td><td>1 1 0 1 1 0 1</td></tr>
+            <tr><td>$S_3$</td><td>3</td><td>1 1</td><td>0 0</td><td>1 1 1 1 0 0 1</td></tr>
+          </table>`
         },
         {
-          title: 'Bước 2: Hàm giải mã LED 7 thanh',
-          body: `• $a = 1$, &nbsp; $b = 1$, &nbsp; $d = 1$<br>
+          title: 'Bước 2: Tối giản Karnaugh (Đầu vào FF & Giải mã LED 7 thanh)',
+          body: `<b>Đầu vào 2 D-FF:</b><br>
+          • $D_1 = Q_1 \\oplus Q_0$, &nbsp; $D_0 = \\overline{Q_0}$<br><br>
+          <b>Giải mã 7 thanh LED (Common Cathode):</b><br>
+          • $a = 1$, &nbsp; $b = 1$, &nbsp; $d = 1$ (nối thẳng lên $V_{CC}$)<br>
           • $c = Q_0$<br>
           • $e = \\overline{Q_0} + \\overline{Q_1}$<br>
-          • $f = \\overline{Q_1}\\cdot Q_0$<br>
+          • $f = \\overline{Q_1} \\cdot Q_0$<br>
           • $g = \\overline{Q_0} + Q_1$`
         }
       ]
     },
     {
-      title: 'Bài 5 (Bài tập mở rộng 1): Hệ thống điều khiển vòi nước tự động ($t_{\\max} = 10\\text{ s}$)',
-      problem: 'Khi người dùng đưa tay vào cảm biến ($I=1$), vòi xả nước ($Y=1$) tối đa 10 giây (mỗi xung clock là 1 giây). Nếu rời tay ($I=0$) trong lúc xả thì ngừng xả ngay. Thiết kế bằng 4 JK-FF.',
+      cat: 'ch8',
+      badge: 'Chương 8',
+      title: 'Bài tập 8.6: Xác định tần số đầu ra B và C của bộ đếm 3 tầng ($f = 600\\text{ kHz}$)',
+      problem: 'Cho sơ đồ logic bộ đếm 3 tầng FF-A, FF-B, FF-C (JK-FF, $J=K=1$, đồng bộ sườn âm, đầu ra không đảo FF trước nối vào Clk FF sau). Cổng NAND lấy tín hiệu $\\overline{A \\cdot B}$ đưa vào chân Clear (tích cực mức thấp) của FF-A và FF-B (FF-C không nối Clear). Xác định tần số tín hiệu đầu ra B và C biết $f_{\\text{clk}} = 600\\text{ kHz}$.',
       steps: [
         {
-          title: 'Bước 1: 11 trạng thái ($S_0 \\to S_{10}$)',
-          body: `Dùng 4 bit $Q_3 Q_2 Q_1 Q_0$ mã hóa $0000 \\to 1010$ (11 trạng thái, các trạng thái $1011..1111$ là don't care).<br>
-          Khi $I=0$, có thể nối trực tiếp tín hiệu $I$ vào chân $\\overline{\\text{CLR}}$ (tích cực mức thấp) để lập tức reset hệ thống về $S_0$ và ngắt nước.`
+          title: 'Bước 1: Phân tích tính chất bộ đếm',
+          body: `• Đầu ra không đảo FF trước nối vào chân Clk sườn âm FF sau $\\Rightarrow$ đây là <b>bộ đếm lên không đồng bộ</b>.<br>
+          • Tín hiệu $\\overline{A \\cdot B}$ đưa vào chân $\\overline{\\text{CLR}}$ của FF-A và FF-B $\\Rightarrow$ ngay khi $A = 1$ và $B = 1$ (trạng thái 3), hai tầng A và B lập tức reset về <code>00</code>.<br>
+          • Do đó cụm (FF-A, FF-B) đếm theo chu trình MOD-3: $00 \\to 01 \\to 10 \\to 00$.`
+        },
+        {
+          title: 'Bước 2: Tính tần số tại B và C',
+          body: `• Vì cụm (A, B) đếm MOD-3 nên mỗi 3 xung clock thì B tạo ra 1 xung (tỉ lệ chia 3):<br>
+          $$f_B = \\frac{1}{3} f = \\frac{600}{3} = 200\\text{ kHz}$$
+          • Tầng FF-C nhận xung trực tiếp từ B với $J=K=1$ nên hoạt động như mạch chia đôi tần số (chia 2 từ B, tức chia 6 từ Clock):<br>
+          $$f_C = \\frac{1}{2} f_B = \\frac{1}{6} f = \\frac{600}{6} = 100\\text{ kHz}$$`
+        }
+      ]
+    },
+    {
+      cat: 'ch8',
+      badge: 'Chương 8',
+      title: 'Bài tập 8.7: Xác định thứ tự đếm của bộ đếm 3-bit dùng JK Flip-Flop',
+      problem: 'Cho sơ đồ bộ đếm 3 tầng FF-A, FF-B, FF-C (sườn âm) có các đầu vào: $J_A = K_A = \\overline{C}$ (Clock vào FF-A và FF-C), $J_B = K_B = 1$ (Clk nhận từ A), $J_C = A \\cdot B$, $K_C = \\overline{B}$. Giả sử ban đầu $A=B=C=0$, hãy xác định thứ tự đếm của bộ đếm (C là MSB, A là LSB).',
+      steps: [
+        {
+          title: 'Bước 1: Xác định phương trình đầu vào từng Flip-Flop',
+          body: `• FF-A: $J_A = \\overline{C},\\; K_A = \\overline{C}$ (nhận xung Clock chính)<br>
+          • FF-B: $J_B = 1,\\; K_B = 1$ (nhận xung sườn âm từ ngõ ra $A$)<br>
+          • FF-C: $J_C = A \\cdot B,\\; K_C = \\overline{B}$ (nhận xung Clock chính)`
+        },
+        {
+          title: 'Bước 2: Theo dõi dạng sóng từng chu kỳ clock',
+          body: `<table class="essay-table">
+            <tr><th>Xung Clock</th><th>$C$ (MSB)</th><th>$B$</th><th>$A$ (LSB)</th><th>Giá trị thập phân</th></tr>
+            <tr><td>Ban đầu</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>Xung 1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+            <tr><td>Xung 2</td><td>0</td><td>1</td><td>0</td><td>2</td></tr>
+            <tr><td>Xung 3</td><td>0</td><td>1</td><td>1</td><td>3</td></tr>
+            <tr><td>Xung 4</td><td>1</td><td>0</td><td>0</td><td>4</td></tr>
+            <tr><td>Xung 5</td><td>0</td><td>0</td><td>0</td><td>0 (lặp lại)</td></tr>
+          </table>
+          <b>Kết luận:</b> Bộ đếm đếm lên MOD-5 theo thứ tự: $000 \\to 001 \\to 010 \\to 011 \\to 100 \\to 000 \\to \\dots$`
+        }
+      ]
+    },
+    {
+      cat: 'ch8',
+      badge: 'Chương 8',
+      title: 'Bài tập 8.8: Thiết kế bộ đếm 3-bit đồng bộ theo sơ đồ trạng thái (3 JK-FF)',
+      problem: 'Thiết kế bộ đếm đồng bộ 3-bit (C, B, A) sử dụng 3 JK Flip-Flop theo sơ đồ chuyển trạng thái cho trước (tối giản bằng bìa Karnaugh và vẽ sơ đồ mạch).',
+      steps: [
+        {
+          title: 'Bước 1: Bảng chuyển trạng thái & Kích thích JK-FF',
+          body: `Gọi trạng thái hiện tại là $CBA$ và trạng thái tiếp theo là $C'B'A'$. Lập bảng kích thích cho 3 tầng FF-2 ($C$), FF-1 ($B$), FF-0 ($A$) theo bảng kích thích JK ($0\\to 0: 0X$, $0\\to 1: 1X$, $1\\to 0: X1$, $1\\to 1: X0$).`
+        },
+        {
+          title: 'Bước 2: Kết quả tối giản bìa Karnaugh & Cấu trúc mạch',
+          body: `• <b>FF-2 (bit C):</b> $J_C = \\overline{B} \\cdot A$, &nbsp; $K_C = B + A$<br>
+          • <b>FF-1 (bit B):</b> $J_B = \\overline{A}$, &nbsp; $K_B = A + C$<br>
+          • <b>FF-0 (bit A):</b> $J_A = C \\cdot B$, &nbsp; $K_A = C + \\overline{B}$<br><br>
+          <b>Vẽ mạch:</b> Cả 3 FF dùng chung 1 đường <code>Clock</code> đồng bộ; nối các cổng AND/OR tương ứng vào 6 ngõ vào $J_C, K_C, J_B, K_B, J_A, K_A$.`
+        }
+      ]
+    },
+    {
+      cat: 'ch8',
+      badge: 'Chương 8',
+      title: 'Bài tập 8.9: Thiết kế bộ đếm đồng bộ 4-bit (DCBA) dùng T Flip-Flop',
+      problem: 'Dựa vào sơ đồ logic của bộ đếm đồng bộ 3-bit (CBA) sử dụng T Flip-Flop ($T_A = 1, T_B = A, T_C = BA$), hãy thiết kế bộ đếm lên đồng bộ 4-bit (DCBA).',
+      steps: [
+        {
+          title: 'Bước 1: Nguyên tắc lập bảng chuyển trạng thái 4-bit ($0000 \\to 1111$)',
+          body: `Với T Flip-Flop, $T = 1$ khi bit đổi trạng thái ($0\\to 1$ hoặc $1\\to 0$) và $T = 0$ khi bit giữ nguyên.<br>
+          • Bit $A$ (LSB) đổi trạng thái ở mọi xung clock $\\Rightarrow T_A = 1$.<br>
+          • Bit $B$ đổi trạng thái mỗi khi $A = 1 \\Rightarrow T_B = A$.<br>
+          • Bit $C$ đổi trạng thái mỗi khi $B = 1$ và $A = 1 \\Rightarrow T_C = B \\cdot A$.<br>
+          • Bit $D$ (MSB) đổi trạng thái ở trạng thái $0111 \\to 1000$ và $1111 \\to 0000$ (tức khi $C=B=A=1$).`
+        },
+        {
+          title: 'Bước 2: Biểu thức tối giản & Sơ đồ mạch mở rộng',
+          body: `• $T_A = 1$ (nối lên mức logic 1 / $V_{CC}$)<br>
+          • $T_B = A$<br>
+          • $T_C = B \\cdot A$ (1 cổng AND 2 đầu vào)<br>
+          • $T_D = C \\cdot B \\cdot A$ (1 cổng AND 3 đầu vào, hoặc lấy $T_C \\cdot C$)<br>
+          • Nối chung tín hiệu <code>Clock</code> vào cả 4 Flip-Flop FF-A, FF-B, FF-C, FF-D.`
+        }
+      ]
+    },
+    {
+      cat: 'ch8',
+      badge: 'Chương 8',
+      title: 'Bài tập 8.10: Thời gian dịch chuyển bit qua thanh ghi dịch SISO 100 tầng',
+      problem: 'Thanh ghi dịch 100 tầng kiểu SISO (Serial-In Serial-Out) được áp một xung vuông có tần số $f = 50\\text{ kHz}$. Thời gian để mỗi bit dịch chuyển qua toàn bộ thanh ghi trên là bao nhiêu?',
+      steps: [
+        {
+          title: 'Lời giải chi tiết',
+          body: `• Chu kỳ của xung clock:<br>
+          $$T = \\frac{1}{f} = \\frac{1}{50\\text{ kHz}} = 0.02\\text{ ms}$$
+          • Thời gian để 1 bit dịch chuyển qua 1 tầng Flip-Flop đúng bằng 1 chu kỳ clock ($T$).<br>
+          • Vậy thời gian để bit đó dịch chuyển qua toàn bộ 100 tầng thanh ghi là:<br>
+          $$t = 100 \\times T = 100 \\times 0.02\\text{ ms} = \\mathbf{2\\text{ ms}}$$`
+        }
+      ]
+    },
+    {
+      cat: 'ch8',
+      badge: 'Chương 8',
+      title: 'Bài tập 8.11: Hệ thống khóa cửa mật khẩu 2-0-2-3 & Cảnh báo sai 2 phím liên tiếp',
+      problem: 'Thiết kế sơ đồ trạng thái và mạch điều khiển khóa cửa nhập phím BCD 4-bit (A,B,C,D). Cửa mở ($Z=1$) khi nhập đúng thứ tự $2\\to 0\\to 2\\to 3$. Nếu không nhập đúng 2 phím liên tiếp thì phát chuông cảnh báo ($Y=1$).',
+      steps: [
+        {
+          title: 'Bước 1: Kiến trúc phân tầng gồm 3 khối con (chung Clock & Reset)',
+          body: `1. <b>Hệ thống trung tâm (Mealy, 8 trạng thái $S_0..S_7$, 3 JK-FF):</b> Nhận mã BCD 4-bit ($2=0010, 0=0000, 3=0011$), xuất $Y_0=1$ khi phím đúng thứ tự (và phím trước cũng đúng) và $Y_1=1$ khi phím sai.<br>
+          2. <b>Hệ thống điều khiển mở khóa (Moore, 5 trạng thái $S_0..S_4$, 3 JK-FF):</b> Nhận $Y_0$, đếm 4 lần $Y_0=1$ liên tiếp để bật $Z=Q_2=1$.<br>
+          3. <b>Hệ thống báo lỗi (Moore, 3 trạng thái $S_0..S_2$, 2 JK-FF):</b> Nhận $Y_1$, đếm 2 lần $Y_1=1$ liên tiếp để bật $Y=Q_1=1$.`
+        },
+        {
+          title: 'Bước 2: Kết quả tối giản khối Trung tâm (3 JK-FF)',
+          body: `• $J_2 = \\overline{Q_1}D + \\overline{Q_1}Q_0C + \\overline{Q_1}B + \\overline{Q_1}A + \\overline{Q_0}\\,\\overline{C} + \\overline{Q_0}B + \\overline{B}CD$<br>
+          • $K_2 = \\overline{Q_0}\\,\\overline{B}C\\overline{D} + Q_0\\overline{A}\\,\\overline{B}\\,\\overline{C}\\,\\overline{D} + Q_1 Q_0 A D$<br>
+          • $J_1 = K_1 = Q_0$; &nbsp; $J_0 = K_0 = 1$<br>
+          • $Y_1 = Q_1\\overline{C} + \\overline{Q_1}D + Q_0\\overline{A}C\\overline{D} + \\overline{Q_0}\\,\\overline{C} + \\overline{Q_0}D + A\\overline{C} + B$<br>
+          • $Y_0 = \\overline{Q_2}\\,\\overline{Q_1}Q_0\\overline{A}\\,\\overline{B}\\,\\overline{C}\\,\\overline{D} + \\overline{Q_2}\\,\\overline{Q_0}\\,\\overline{B}C\\overline{D} + \\overline{Q_2}Q_1 Q_0 \\overline{B}CD$`
+        },
+        {
+          title: 'Bước 3: Kết quả tối giản khối Mở khóa & khối Báo lỗi (JK-FF)',
+          body: `<b>Khối điều khiển mở khóa (3 JK-FF):</b><br>
+          • $J_2 = Q_1 Q_0 Y_0,\\; K_2 = 0$<br>
+          • $J_1 = Q_0 Y_0,\\; K_1 = Q_0 + \\overline{Y_0}$<br>
+          • $J_0 = \\overline{Q_2} Y_0,\\; K_0 = 1$<br>
+          • Đầu ra mở khóa: $Z = Q_2$<br><br>
+          <b>Khối báo lỗi (2 JK-FF):</b><br>
+          • $J_1 = Q_0 Y_1,\\; K_1 = 0$<br>
+          • $J_0 = \\overline{Q_1} Y_1,\\; K_0 = 1$<br>
+          • Đầu ra cảnh báo: $Y = Q_1$`
+        }
+      ]
+    },
+    {
+      cat: 'ext',
+      badge: 'Bài mở rộng 1',
+      title: 'Bài tập mở rộng 1: Hệ thống điều khiển vòi nước tự động ($t_{\\max} = 10\\text{ s}$)',
+      problem: 'Khi người dùng đưa tay vào vùng cảm biến ($I=1$), vòi xả nước ($Y=1$) trong thời gian tối đa $t_{\\max} = 10$ giây (mỗi xung clock là 1 giây). Nếu trong khoảng $t \\le 10\\text{ s}$ người dùng rời tay ($I=0$) thì vòi ngừng xả ngay. Thiết kế theo mô hình Mealy dùng 4 JK-FF.',
+      steps: [
+        {
+          title: 'Bước 1: 11 trạng thái ($S_0 \\to S_{10}$) & Mã hóa 4 bit',
+          body: `• $S_0$ (<code>0000</code>): Chưa đưa tay vào cảm biến.<br>
+          • $S_1..S_{10}$ (<code>0001</code> $\\to$ <code>1010</code>): Giữ tay từ giây thứ 1 đến giây thứ 10.<br>
+          • Các mã <code>1011..1111</code> là don't care.<br>
+          • Khi $I=1$: chuyển $S_k \\xrightarrow{1/1} S_{k+1}$ (với $k=0..9$); tại $S_{10}$ đầu ra $Y=0$ (ngắt nước).<br>
+          • <b>Mẹo tối ưu phần cứng:</b> Tín hiệu cảm biến $I$ nối trực tiếp vào chân $\\overline{\\text{CLR}}$ (tích cực mức thấp) của cả 4 FF: khi rời tay ($I=0$), hệ thống tự động reset ngay về $S_0$ và ngắt nước.`
         },
         {
           title: 'Bước 2: Kết quả tối giản Karnaugh cho 4 JK-FF',
           body: `• $J_3 = Q_2 Q_1 Q_0 I$, &nbsp; $K_3 = 0$<br>
           • $J_2 = K_2 = Q_1 Q_0 I$<br>
           • $J_1 = K_1 = Q_0 I$<br>
-          • $J_0 = Y = \overline{Q_3 Q_1}\cdot I$, &nbsp; $K_0 = I$`
+          • $J_0 = Y = \\overline{Q_3 Q_1} \\cdot I$, &nbsp; $K_0 = I$`
         }
       ]
     },
     {
-      title: 'Bài 6 (Bài tập 8.11): Hệ thống khóa cửa mật khẩu 2-0-2-3 & Cảnh báo sai 2 lần liên tiếp',
-      problem: 'Thiết kế sơ đồ trạng thái và mạch điều khiển khóa cửa nhập phím BCD 4-bit (A,B,C,D). Cửa mở ($Z=1$) khi nhập đúng thứ tự $2\\to 0\\to 2\\to 3$. Nếu nhập sai 2 phím liên tiếp thì phát chuông cảnh báo ($Y=1$).',
-      steps: [
-        {
-          title: 'Bước 1: Kiến trúc phân tầng gồm 3 khối con',
-          body: `Chia hệ thống thành 3 máy trạng thái dùng chung Clock và Reset:<br>
-          1. <b>Hệ thống trung tâm (Mealy, 8 trạng thái $S_0..S_7$):</b> Nhận mã BCD 4-bit, xuất $Y_0=1$ khi phím đúng thứ tự và $Y_1=1$ khi phím sai.<br>
-          2. <b>Hệ thống điều khiển mở khóa (Moore, 5 trạng thái $S_0..S_4$):</b> Đếm 4 lần $Y_0=1$ liên tiếp để bật $Z=Q_2=1$.<br>
-          3. <b>Hệ thống báo lỗi (Moore, 3 trạng thái $S_0..S_2$):</b> Đếm 2 lần $Y_1=1$ liên tiếp để bật $Y=Q_1=1$.`
-        },
-        {
-          title: 'Bước 2: Kết quả tối giản cho khối Mở khóa & Báo lỗi (JK-FF)',
-          body: `<b>Khối mở khóa (3 JK-FF):</b><br>
-          • $J_2 = Q_1 Q_0 Y_0,\\; K_2 = 0$; &nbsp; $J_1 = Q_0 Y_0,\\; K_1 = Q_0 + \\overline{Y_0}$; &nbsp; $J_0 = \\overline{Q_2} Y_0,\\; K_0 = 1$; &nbsp; $Z = Q_2$.<br><br>
-          <b>Khối báo lỗi (2 JK-FF):</b><br>
-          • $J_1 = Q_0 Y_1,\\; K_1 = 0$; &nbsp; $J_0 = \\overline{Q_1} Y_1,\\; K_0 = 1$; &nbsp; $Y = Q_1$.`
-        }
-      ]
-    },
-    {
-      title: 'Bài 7 (Bài tập mở rộng 2): Mạch đếm số Chẵn (0-2-4-6-8) / Lẻ (1-3-5-7-9) trên LED 7 thanh',
-      problem: 'Khi đầu vào điều khiển $I = 0$, mạch đếm chẵn $0\\to 2\\to 4\\to 6\\to 8\\to 0$; khi $I = 1$, mạch đếm lẻ $1\\to 3\\to 5\\to 7\\to 9\\to 1$. Thiết kế bằng 4 JK Flip-Flop ($A, B, C, D$ với $A$ là MSB).',
+      cat: 'ext',
+      badge: 'Bài mở rộng 2',
+      title: 'Bài tập mở rộng 2: Mạch đếm số Chẵn (0-2-4-6-8) / Lẻ (1-3-5-7-9) trên LED 7 thanh',
+      problem: 'Thiết kế mạch đếm chẵn lẻ dùng 4 JK Flip-Flop ($A, B, C, D$ với $A$ là MSB): khi đầu vào Đếm chẵn/lẻ $I = 1$ thì LED 7 thanh hiển thị $1\\to 3\\to 5\\to 7\\to 9$; khi $I = 0$ thì hiển thị $0\\to 2\\to 4\\to 6\\to 8$.',
       steps: [
         {
           title: 'Bước 1: Quy luật chuyển trạng thái BCD 4-bit',
-          body: `Dùng 4 bit $ABCD$ biểu diễn trực tiếp số thập phân $0..9$ ($0000..1001$, các trạng thái $1010..1111$ là don't care).<br>
-          • Khi $I=0$ (đếm chẵn): $0000\\to 0010\\to 0100\\to 0110\\to 1000\\to 0000$ (bit $D$ luôn về $0$).<br>
-          • Khi $I=1$ (đếm lẻ): $0001\\to 0011\\to 0101\\to 0111\\to 1001\\to 0001$ (bit $D$ luôn về $1$).<br>
-          • Nếu đang ở số chẵn mà chuyển $I=1$ (hoặc ngược lại): số kế tiếp tăng sang số lẻ/chẵn gần nhất theo bảng chuyển trạng thái.`
+          body: `Dùng 4 bit $ABCD$ biểu diễn trực tiếp số thập phân $0..9$ (<code>0000..1001</code>, các tổ hợp <code>1010..1111</code> là don't care):<br>
+          • Khi $I=0$ (đếm chẵn): $0000 \\to 0010 \\to 0100 \\to 0110 \\to 1000 \\to 0000$ (bit $D'$ luôn bằng $0$).<br>
+          • Khi $I=1$ (đếm lẻ): $0001 \\to 0011 \\to 0101 \\to 0111 \\to 1001 \\to 0001$ (bit $D'$ luôn bằng $1$).<br>
+          • Bảng chuyển đầu bảng (ví dụ): <code>0000</code> + $I=0 \\to$ <code>0010</code>; <code>0000</code> + $I=1 \\to$ <code>0001</code>; <code>0001</code> + $I=0 \\to$ <code>0010</code>; <code>0001</code> + $I=1 \\to$ <code>0011</code>...`
         },
         {
-          title: 'Bước 2: Ghi chú tối giản & Giải mã LED 7 thanh',
-          body: `• Với bit $D$ (LSB): luôn bằng đầu vào điều khiển $I$ ở chu kỳ tiếp theo $\\Rightarrow$ rất đơn giản ($J_D = I,\\; K_D = \\overline{I}$).<br>
-          • Ba bit cao $ABC$ thực chất là một bộ đếm MOD-5 ($000\\to 001\\to 010\\to 011\\to 100\\to 000$)!<br>
-          • Đầu ra $ABCD$ đưa thẳng vào IC giải mã BCD sang LED 7 thanh (như 7447/7448) để hiển thị $0..9$.`
+          title: 'Bước 2: Nhận xét tối giản & Giải mã LED 7 thanh',
+          body: `• <b>Bit $D$ (LSB):</b> ở chu kỳ kế tiếp luôn nhận giá trị $D' = I \\Rightarrow J_D = I,\\; K_D = \\overline{I}$.<br>
+          • <b>3 bit cao $ABC$:</b> chạy tuần hoàn theo bộ đếm MOD-5 ($000 \\to 001 \\to 010 \\to 011 \\to 100 \\to 000$).<br>
+          • Đầu ra 4 bit $ABCD$ đưa trực tiếp qua bộ giải mã BCD-to-7-Segment (như IC 7447/7448) để hiển thị các chữ số $0..9$.`
         }
       ]
     }
@@ -2729,14 +2923,29 @@
   }
 
   // ===== ESSAY RENDER =====
+  let essayFilterCat = 'all';
+  let essaySearchQuery = '';
+  let essaysAllOpen = false;
+
   function renderEssays() {
     const wrap = $('essayList');
-    wrap.innerHTML = ESSAYS.map((e, idx) => `
+    const q = essaySearchQuery.trim().toLowerCase();
+    const list = ESSAYS.filter(e => {
+      if (essayFilterCat !== 'all' && e.cat !== essayFilterCat) return false;
+      if (!q) return true;
+      return e.title.toLowerCase().includes(q) || e.problem.toLowerCase().includes(q) || (e.badge || '').toLowerCase().includes(q);
+    });
+    if (!list.length) {
+      wrap.innerHTML = '<div class="card"><p class="muted">Không tìm thấy bài tự luận phù hợp.</p></div>';
+      return;
+    }
+    wrap.innerHTML = list.map((e) => `
       <div class="essay-card">
+        <div style="margin-bottom:6px"><span class="chapter-badge badge-ck">${e.badge || 'Tự luận'}</span></div>
         <h3>${e.title}</h3>
         <div class="essay-problem"><b>Đề bài:</b> ${e.problem}</div>
         ${e.steps.map(s => `
-          <details class="essay-step">
+          <details class="essay-step" ${essaysAllOpen ? 'open' : ''}>
             <summary>${s.title}</summary>
             <div class="essay-step-body">${s.body}</div>
           </details>
@@ -2803,14 +3012,38 @@
     renderHome();
   };
 
-  document.querySelectorAll('.pill').forEach(p => {
+  document.querySelectorAll('#viewHome .pill').forEach(p => {
     p.onclick = () => {
-      document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('#viewHome .pill').forEach(x => x.classList.remove('active'));
       p.classList.add('active');
       state.scopeFilter = p.dataset.scope;
       renderHome();
     };
   });
+
+  document.querySelectorAll('#essayFilterPills .pill').forEach(p => {
+    p.onclick = () => {
+      document.querySelectorAll('#essayFilterPills .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      essayFilterCat = p.dataset.ecat;
+      renderEssays();
+    };
+  });
+
+  if ($('essaySearchInput')) {
+    $('essaySearchInput').oninput = (e) => {
+      essaySearchQuery = e.target.value;
+      renderEssays();
+    };
+  }
+
+  if ($('btnToggleAllEssays')) {
+    $('btnToggleAllEssays').onclick = () => {
+      essaysAllOpen = !essaysAllOpen;
+      $('btnToggleAllEssays').textContent = essaysAllOpen ? '📁 Thu gọn tất cả' : '📂 Mở tất cả lời giải';
+      renderEssays();
+    };
+  }
 
   $('btnResetProgress').onclick = () => {
     if (confirm('Xóa toàn bộ thống kê tiến độ làm bài?')) {
