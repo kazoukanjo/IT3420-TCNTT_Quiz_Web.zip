@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT3420 - Ôn Thi Điện Tử Cho CNTT</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="btnHomeLogo">
+        <span class="brand-badge">IT3420</span>
+        <div>
+          <h1>Điện Tử Cho CNTT</h1>
+          <p class="subtitle">Hệ thống ôn thi theo chương &amp; dạng bài (HUST - SOICT)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btnViewHome">Trang chủ</button>
+        <button class="btn btn-ghost" id="btnViewEssay">Tự luận FSM</button>
+        <button class="btn btn-primary" id="btnMidterm">Thi thử GK (20 câu)</button>
+        <button class="btn btn-accent" id="btnFinal">Thi thử CK (25 câu)</button>
+        <button class="btn btn-icon" id="btnTheme" title="Đổi giao diện Sáng/Tối">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="viewHome" class="view active">
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-label">Tổng số dạng bài</div>
+          <div class="stat-value" id="statTypes">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Đã làm</div>
+          <div class="stat-value" id="statDone">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tỷ lệ đúng</div>
+          <div class="stat-value" id="statAcc">0%</div>
+        </div>
+        <div class="stat-card stat-action">
+          <button class="btn btn-outline btn-sm" id="btnResetProgress">Đặt lại tiến độ</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm nhanh chương hoặc dạng bài (vd: BJT, Op-Amp, Karnaugh, MUX, RC...)" />
+        <div class="filter-pills">
+          <button class="pill active" data-scope="all">Tất cả (6 chương)</button>
+          <button class="pill" data-scope="gk">Phạm vi Giữa kỳ (Ch 1–4)</button>
+          <button class="pill" data-scope="ck">Phần Cuối kỳ (Ch 5–6)</button>
+        </div>
+      </div>
+
+      <div id="chaptersGrid" class="chapters-grid"></div>
+    </section>
+
+    <!-- PRACTICE / EXAM VIEW -->
+    <section id="viewQuiz" class="view">
+      <div class="quiz-header">
+        <div>
+          <button class="btn btn-ghost btn-sm" id="btnBackHome">← Quay lại danh sách</button>
+          <h2 id="quizTitle">Luyện tập</h2>
+          <p id="quizSubtitle" class="muted"></p>
+        </div>
+        <div class="quiz-meta">
+          <div class="timer-box hidden" id="timerBox">⏱ <span id="timerText">45:00</span></div>
+          <button class="btn btn-outline btn-sm" id="btnRegenSet" title="Sinh lại bộ câu hỏi với số liệu ngẫu nhiên mới">🔄 Đổi số liệu / Đề mới</button>
+          <button class="btn btn-primary btn-sm hidden" id="btnSubmitExam">Nộp bài thi</button>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-main">
+          <div id="questionCard" class="card question-card">
+            <div class="q-top">
+              <span class="q-badge" id="qNumber">Câu 1 / 10</span>
+              <span class="q-tag" id="qTypeTag">Dạng bài</span>
+              <span class="q-source" id="qSourceTag">Đề thi</span>
+            </div>
+            <div id="qText" class="q-text"></div>
+            <div id="qDiagram" class="q-diagram hidden"></div>
+            <div id="qOptions" class="q-options"></div>
+            <div id="qInputWrap" class="q-input-wrap hidden">
+              <label for="qTextInput" id="qInputLabel">Nhập đáp án của bạn:</label>
+              <div class="input-row">
+                <input type="text" id="qTextInput" class="text-answer-input" placeholder="Nhập kết quả..." autocomplete="off" />
+                <span id="qInputUnit" class="input-unit"></span>
+              </div>
+              <p class="input-hint" id="qInputHint"></p>
+            </div>
+
+            <div class="q-actions">
+              <button class="btn btn-primary" id="btnCheckAnswer">Kiểm tra đáp án</button>
+              <button class="btn btn-outline hidden" id="btnNextQuestion">Câu tiếp theo →</button>
+              <button class="btn btn-ghost" id="btnFlag">🚩 Đánh dấu</button>
+            </div>
+
+            <div id="qFeedback" class="feedback hidden"></div>
+          </div>
+
+          <div class="nav-row">
+            <button class="btn btn-outline" id="btnPrevQ">← Câu trước</button>
+            <button class="btn btn-outline" id="btnNextQ">Câu sau →</button>
+          </div>
+        </div>
+
+        <aside class="quiz-sidebar">
+          <div class="card sidebar-card">
+            <h3>Danh sách câu hỏi</h3>
+            <div id="qPalette" class="q-palette"></div>
+            <div class="palette-legend">
+              <span><i class="dot dot-current"></i> Đang xem</span>
+              <span><i class="dot dot-correct"></i> Đúng</span>
+              <span><i class="dot dot-wrong"></i> Sai</span>
+              <span><i class="dot dot-answered"></i> Đã chọn</span>
+              <span><i class="dot dot-flagged"></i> Đánh dấu</span>
+            </div>
+            <div id="examResultBox" class="exam-result hidden"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ESSAY VIEW -->
+    <section id="viewEssay" class="view">
+      <div class="quiz-header">
+        <div>
+          <button class="btn btn-ghost btn-sm" id="btnEssayBack">← Quay lại Trang chủ</button>
+          <h2>Ôn tập Tự luận Cuối kỳ (Mạch Tuần Tự - FSM &amp; LED 7 thanh)</h2>
+          <p class="muted">Tổng hợp các bài tự luận trong đề cuối kỳ 20221, 20232 và tài liệu Chương 8. Bấm vào từng bước để tự kiểm tra.</p>
+        </div>
+      </div>
+      <div id="essayList" class="essay-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>IT3420 - Điện tử cho Công nghệ thông tin • Tổng hợp từ bộ đề GK/CK 20211–20241 • Sẵn sàng deploy GitHub Pages</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
