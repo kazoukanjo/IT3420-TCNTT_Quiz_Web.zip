@@ -134,8 +134,20 @@
       <div class="quiz-header">
         <div>
           <button class="btn btn-ghost btn-sm" id="btnEssayBack">← Quay lại Trang chủ</button>
-          <h2>Ôn tập Tự luận Cuối kỳ (Mạch Tuần Tự - FSM &amp; LED 7 thanh)</h2>
-          <p class="muted">Tổng hợp các bài tự luận trong đề cuối kỳ 20221, 20232 và tài liệu Chương 8. Bấm vào từng bước để tự kiểm tra.</p>
+          <h2>Ôn tập Tự luận Cuối kỳ (Chương 8: Mạch Tuần Tự &amp; FSM)</h2>
+          <p class="muted">Tổng hợp đầy đủ đề tự luận cuối kỳ và toàn bộ bài tập Chương 8 (8.3 – 8.11 &amp; bài mở rộng). Bấm vào từng bước để tự kiểm tra.</p>
+        </div>
+        <div class="quiz-meta">
+          <button class="btn btn-outline btn-sm" id="btnToggleAllEssays">📂 Mở tất cả lời giải</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="essaySearchInput" class="search-input" placeholder="Tìm bài tự luận (vd: 8.3, 10001, 2-0-2-3, khóa cửa, vòi nước, SISO, T-FF...)" />
+        <div class="filter-pills" id="essayFilterPills">
+          <button class="pill active" data-ecat="all">Tất cả (13 bài)</button>
+          <button class="pill" data-ecat="exam">Đề thi cuối kỳ (2)</button>
+          <button class="pill" data-ecat="ch8">Bài tập Chương 8 (9)</button>
+          <button class="pill" data-ecat="ext">Bài tập mở rộng (2)</button>
         </div>
       </div>
       <div id="essayList" class="essay-list"></div>
