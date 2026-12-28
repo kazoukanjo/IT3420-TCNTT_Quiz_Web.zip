@@ -645,9 +645,10 @@
           id: 'ch1_t2',
           name: 'Dạng 1.2: Định luật Ohm, Kirchhoff (KVL/KCL) & Biến thiên điện trở',
           dynamic: true,
+          variants: [1, 2, 3, 4, 5],
           source: 'GK 20211, 20221, Thi thử 20221',
-          generator: () => {
-            const sub = randInt(1, 5);
+          generator: (variant) => {
+            const sub = variant !== undefined ? variant : randInt(1, 5);
             if (sub === 1) {
               const E = randInt(5, 18);
               const R1 = randInt(20, 120);
@@ -822,9 +823,10 @@
           id: 'ch1_t4',
           name: 'Dạng 1.4: Mạch quá độ RC & RL',
           dynamic: true,
+          variants: [1, 2, 3, 5, 4],
           source: 'GK 20221, CK 20232, Thi thử 20241',
-          generator: () => {
-            const sub = randInt(1, 5);
+          generator: (variant) => {
+            const sub = variant !== undefined ? variant : randInt(1, 5);
             if (sub === 5) {
               const Vs = pick([10, 12, 15, 20]);
               const R1 = pick([1, 2]);
@@ -993,9 +995,10 @@
           id: 'ch2_t2',
           name: 'Dạng 2.2: Phân tích mạch Diode một chiều (DC)',
           dynamic: true,
+          variants: [1, 2, 3, 4],
           source: 'GK 20221, Thi thử GK/CK 20221, 20241',
-          generator: () => {
-            const sub = randInt(1, 4);
+          generator: (variant) => {
+            const sub = variant !== undefined ? variant : randInt(1, 4);
             if (sub === 4) {
               const isBridge = Math.random() < 0.5;
               if (isBridge) {
@@ -1092,9 +1095,10 @@
           id: 'ch2_t3',
           name: 'Dạng 2.3: Mạch chỉnh lưu & Chẩn đoán lỗi nguồn DC',
           dynamic: true,
+          variants: [1, 2],
           source: 'GK 20211, 20221, 20241, CK 20232',
-          generator: () => {
-            const sub = randInt(1, 5);
+          generator: (variant) => {
+            const sub = variant !== undefined ? variant : randInt(1, 5);
             if (sub === 1) {
               const Vp_in = pick([60, 80, 100, 120]);
               const ratio = pick([2, 4, 5, 10]);
@@ -1254,8 +1258,9 @@
           id: 'ch3_t2',
           name: 'Dạng 3.2: Phân tích 1 chiều (DC) mạch BJT cơ bản ($V_{BB}, R_B, R_C, V_{CC}$)',
           dynamic: true,
+          variants: ['IB', 'IC', 'IE', 'VCE', 'P'],
           source: 'GK 20211, 20241, CK 20232',
-          generator: () => {
+          generator: (variant) => {
             const VBB = pick([4, 5, 6]);
             const VCC = pick([8, 9, 10, 12]);
             const RB = pick([180, 200, 220, 250]);
@@ -1267,7 +1272,7 @@
             const IE = (beta + 1) * IB; // mA
             const VCE = VCC - IC * RC;
             const PQ = VCE * IC + VBE * IB; // mW
-            const ask = pick(['IB', 'IC', 'IE', 'VCE', 'P']);
+            const ask = variant !== undefined ? variant : pick(['IB', 'IC', 'IE', 'VCE', 'P']);
             if (ask === 'IB') {
               const correct = `${fmt(IB, 3)} mA`;
               const opts = shuffle([correct, `${fmt(VBB / RB, 3)} mA`, `${fmt(IB * 1.2, 3)} mA`, `${fmt(IB * 0.5, 3)} mA`]);
@@ -1332,9 +1337,10 @@
           id: 'ch3_t3',
           name: 'Dạng 3.3: Phân tích 1 chiều (DC) mạch BJT phân áp (Thevenin)',
           dynamic: true,
+          variants: [1, 2, 3],
           source: 'GK 20211, 20221, 20241, Thi thử 20221',
-          generator: () => {
-            const sub = randInt(1, 3);
+          generator: (variant) => {
+            const sub = variant !== undefined ? variant : randInt(1, 3);
             if (sub === 1) {
               const R1 = randInt(20, 50);
               const R2 = randInt(20, 45);
@@ -1408,8 +1414,9 @@
           id: 'ch3_t4',
           name: 'Dạng 3.4: Phân tích xoay chiều (AC) tín hiệu nhỏ ($g_m, r_\\pi, R_{ib}, R_i, A_v$)',
           dynamic: true,
+          variants: ['gm', 'rpi', 'Rib', 'Ri', 'Av'],
           source: 'GK 20211, 20221, 20241, Thi thử 20221',
-          generator: () => {
+          generator: (variant) => {
             const VT = 0.026;
             const beta = randInt(100, 190);
             const RE = round(randInt(10, 20) / 10, 1);
@@ -1423,7 +1430,7 @@
             const Ri = (R12 * Rib) / (R12 + Rib); // kOhm
             const Av = -((beta * RC) / Rib) * (Ri / (Ri + RS));
 
-            const ask = pick(['gm', 'rpi', 'Rib', 'Ri', 'Av', 'Av']);
+            const ask = variant !== undefined ? variant : pick(['gm', 'rpi', 'Rib', 'Ri', 'Av', 'Av']);
             const baseQ = `Cho mạch khuếch đại transistor npn như hình có $V_A = \\infty$, $V_T = 0.026\\text{ V}$, $\\beta = ${beta}$, $R_E = ${RE}\\text{ k}\\Omega$, $R_1//R_2 = ${R12}\\text{ k}\\Omega$, $R_S = ${RS}\\text{ k}\\Omega$, $R_C = ${RC}\\text{ k}\\Omega$. Từ phân tích 1 chiều có $I_{CQ} = ${ICQ}\\text{ mA}$ (tích cực thuận).`;
 
             if (ask === 'gm') {
@@ -1485,9 +1492,10 @@
           id: 'ch3_t5',
           name: 'Dạng 3.5: BJT nâng cao (Tìm $R_1, R_2$ từ Q; $V_A$ hữu hạn & nguồn đối xứng)',
           dynamic: true,
+          variants: [1, 2, 3],
           source: 'GK 20211, Thi thử GK/CK 20241',
-          generator: () => {
-            const sub = randInt(1, 3);
+          generator: (variant) => {
+            const sub = variant !== undefined ? variant : randInt(1, 3);
             if (sub === 1) {
               // Find R1, R2 given Q point (like GK 20211 Q2)
               const VCC = pick([3.5, 4.5, 5.0]);
@@ -1622,9 +1630,10 @@
           id: 'ch4_t2',
           name: 'Dạng 4.2: Mạch khuếch đại Đảo & Không đảo (1 và 2 đầu vào)',
           dynamic: true,
+          variants: [1, 2, 3],
           source: 'GK 20221, 20241, Thi thử 20221',
-          generator: () => {
-            const sub = randInt(1, 3);
+          generator: (variant) => {
+            const sub = variant !== undefined ? variant : randInt(1, 3);
             if (sub === 1) {
               const R1 = randInt(10, 40);
               const R2 = randInt(15, 85);
@@ -1676,8 +1685,9 @@
           id: 'ch4_t3',
           name: 'Dạng 4.3: Mạch cộng đảo (Summing Amplifier)',
           dynamic: true,
+          variants: [1],
           source: 'GK 20221, 20241, CK 20232',
-          generator: () => {
+          generator: (variant) => {
             const R1 = randInt(15, 35);
             const R2 = randInt(15, 35);
             const R3 = randInt(15, 35);
@@ -1701,9 +1711,10 @@
           id: 'ch4_t4',
           name: 'Dạng 4.4: Mạch khuếch đại vi sai (Difference Amplifier)',
           dynamic: true,
+          variants: [1, 2],
           source: 'GK 20221, 20241, Thi thử 20221',
-          generator: () => {
-            const sym = Math.random() < 0.45;
+          generator: (variant) => {
+            const sym = variant !== undefined ? (variant === 1) : (Math.random() < 0.45);
             const R1 = randInt(12, 35);
             const R2 = randInt(35, 80);
             const R3 = sym ? R1 : randInt(15, 40);
@@ -1787,8 +1798,9 @@
           id: 'ch5_t2',
           name: 'Dạng 5.2: Thực hiện hàm logic bằng Bộ giải mã (Decoder 3-to-8)',
           dynamic: true,
+          variants: [1],
           source: 'CK 20232, Thi thử CK 20241',
-          generator: () => {
+          generator: (variant) => {
             const count = pick([3, 4]);
             const ms = shuffle([0, 1, 2, 3, 4, 5, 6, 7]).slice(0, count).sort((a, b) => a - b);
             const toTerm = (m) => {
@@ -1816,9 +1828,10 @@
           id: 'ch5_t3',
           name: 'Dạng 5.3: Phân tích & Thiết kế Bộ dồn kênh (MUX 2-1, 4-1, 8-1)',
           dynamic: true,
+          variants: [1, 2, 3],
           source: 'Thi thử CK 20221, 20232, 20241',
-          generator: () => {
-            const sub = randInt(1, 3);
+          generator: (variant) => {
+            const sub = variant !== undefined ? variant : randInt(1, 3);
             if (sub === 1) {
               // 8-to-1 MUX with S2=C, S1=B, S0=A, inputs from {0, 1, D, D'}
               const pool = ['0', '0', '0', '1', '1', 'D', "D'"];
@@ -1888,9 +1901,10 @@
           id: 'ch6_t1',
           name: 'Dạng 6.1: Kiểu đồng bộ & Bảng kích thích Flip-Flop (RS, JK, D, T)',
           dynamic: true,
+          variants: ['trig', 'JK', 'RS', 'T', 'D'],
           source: 'CK 20232, Thi thử CK 20221, 20232, 20241',
-          generator: () => {
-            if (Math.random() < 0.35) {
+          generator: (variant) => {
+            if (variant === 'trig' || (variant === undefined && Math.random() < 0.35)) {
               const modes = [
                 { id: 'high', label: 'Đồng bộ mức cao (High level)', desc: 'Chân CLK không có hình tam giác và không có vòng tròn đảo.' },
                 { id: 'low', label: 'Đồng bộ mức thấp (Low level)', desc: 'Chân CLK có vòng tròn đảo nhưng không có hình tam giác.' },
@@ -1908,7 +1922,7 @@
                 exp: m.desc
               };
             }
-            const ffType = pick(['JK', 'RS', 'T', 'D']);
+            const ffType = (variant && variant !== 'trig') ? variant : pick(['JK', 'RS', 'T', 'D']);
             const cur = pick([0, 1]);
             const nxt = pick([0, 1]);
             const tables = {
@@ -1944,9 +1958,10 @@
           id: 'ch6_t2',
           name: 'Dạng 6.2: Bộ đếm không đồng bộ, Cơ số đếm, Tần số & Thanh ghi dịch',
           dynamic: true,
+          variants: [1, 2, 'mod', 'max', 'q3Zero', 'q2ZeroMin', 4],
           source: 'CK 20232, Thi thử CK 20221, 20232, 20241',
-          generator: () => {
-            const sub = randInt(1, 4);
+          generator: (variant) => {
+            const sub = (typeof variant === 'string') ? 3 : (variant !== undefined ? variant : randInt(1, 4));
             if (sub === 1) {
               const N = pick([100, 160, 250, 300, 500, 600, 1000]);
               const ff = Math.ceil(Math.log2(N + 1));
@@ -1985,7 +2000,7 @@
               ];
               const cfg = pick(configs);
               const freq = pick([1.0, 1.2, 1.5, 2.0]);
-              const askType = pick(['mod', 'max', 'q3Zero', 'q2ZeroMin']);
+              const askType = (typeof variant === 'string') ? variant : pick(['mod', 'max', 'q3Zero', 'q2ZeroMin']);
               if (askType === 'mod') {
                 const opts = shuffle([`${cfg.mod}`, `${cfg.mod - 1}`, `${cfg.mod + 1}`, `${cfg.mod - 2}`]);
                 return {
@@ -2052,9 +2067,10 @@
           id: 'ch6_t3',
           name: 'Dạng 6.3: Bộ đếm đồng bộ (T-FF, JK-FF) & Chia tần số',
           dynamic: true,
+          variants: [1, 2, 3],
           source: 'Ôn tập Chương 8 (Bài 8.6 – 8.9)',
-          generator: () => {
-            const sub = randInt(1, 3);
+          generator: (variant) => {
+            const sub = variant !== undefined ? variant : randInt(1, 3);
             if (sub === 1) {
               const f = pick([300, 600, 900, 1200]);
               const fB = f / 3;
@@ -2489,9 +2505,11 @@
     checked: [], // boolean
     isCorrect: [], // boolean | null
     flagged: [], // boolean
+    drillCount: [], // number of times drilled on each question
     examSubmitted: false,
     timerId: null,
     secondsLeft: 0,
+    examDurationSec: 0,
     regenFn: null,
     quizTitle: '',
     quizSubtitle: ''
@@ -2593,20 +2611,31 @@
   }
 
   // ===== BUILD QUESTION SETS =====
-  function buildFromType(ch, typeObj, count = 8) {
+  function makeDynamicItem(typeObj, variant) {
+    const v = variant !== undefined ? variant : (typeObj.variants ? pick(typeObj.variants) : undefined);
+    return {
+      ...typeObj.generator(v),
+      typeId: typeObj.id,
+      typeName: typeObj.name,
+      source: typeObj.source,
+      _typeObj: typeObj,
+      _variant: v
+    };
+  }
+
+  function buildFromType(ch, typeObj, count = 8, byVariants = false) {
     if (typeObj.dynamic) {
-      return Array.from({ length: count }, () => ({
-        ...typeObj.generator(),
-        typeId: typeObj.id,
-        typeName: typeObj.name,
-        source: typeObj.source
-      }));
+      if (byVariants && typeObj.variants && typeObj.variants.length) {
+        return typeObj.variants.map(v => makeDynamicItem(typeObj, v));
+      }
+      return Array.from({ length: count }, () => makeDynamicItem(typeObj));
     } else {
       return shuffle(typeObj.questions).map(q => ({
         ...q,
         typeId: typeObj.id,
         typeName: typeObj.name,
-        source: typeObj.source
+        source: typeObj.source,
+        _typeObj: typeObj
       }));
     }
   }
@@ -2614,11 +2643,13 @@
   function startPracticeType(chId, typeId) {
     const ch = CHAPTERS.find(c => c.id === chId);
     const t = ch.types.find(x => x.id === typeId);
-    const gen = () => buildFromType(ch, t, 8);
+    const gen = () => buildFromType(ch, t, 8, true);
     launchQuiz({
       mode: 'practice',
       title: `${ch.code}: ${t.name}`,
-      subtitle: t.dynamic ? 'Chế độ sinh số liệu ngẫu nhiên — bấm "Đổi số liệu / Đề mới" để luyện vô hạn.' : 'Tổng hợp câu hỏi trích từ đề thi thật IT3420.',
+      subtitle: t.dynamic
+        ? 'Mỗi câu là một biến thể của dạng bài — bấm "🔄 Đổi số liệu câu này" để luyện lặp lại câu đang làm bao nhiêu lần tùy thích trước khi sang câu tiếp theo.'
+        : 'Tổng hợp câu hỏi lý thuyết & nhận diện trích từ đề thi thật IT3420.',
       questions: gen(),
       regenFn: gen
     });
@@ -2629,15 +2660,15 @@
     const gen = () => {
       let all = [];
       ch.types.forEach(t => {
-        const sub = buildFromType(ch, t, 4);
-        all.push(...sub.slice(0, 4));
+        const sub = buildFromType(ch, t, 3, true);
+        all.push(...sub);
       });
-      return shuffle(all);
+      return all;
     };
     launchQuiz({
       mode: 'practice',
       title: `Luyện tổng hợp ${ch.code}: ${ch.title}`,
-      subtitle: 'Kết hợp tất cả các dạng bài trong chương.',
+      subtitle: 'Gồm đủ các dạng bài trong chương — các câu tính toán đều có nút "🔄 Đổi số liệu câu này" để luyện sâu từng câu.',
       questions: gen(),
       regenFn: gen
     });
@@ -2646,29 +2677,41 @@
   function startMockExam(kind) {
     const isGK = kind === 'gk';
     const targetChapters = isGK ? CHAPTERS.filter(c => c.scope === 'gk') : CHAPTERS;
-    const totalQ = isGK ? 20 : 25;
-    const mins = isGK ? 45 : 60;
+    const totalQ = 40;
+    const mins = isGK ? 60 : 75;
 
     const gen = () => {
       let pool = [];
+      const usedStatic = new Set();
+      const dynamicTypes = [];
       targetChapters.forEach(ch => {
         ch.types.forEach(t => {
-          const items = buildFromType(ch, t, 3);
-          pool.push(...items.slice(0, isGK ? 2 : 2));
+          if (t.dynamic) {
+            dynamicTypes.push({ ch, t });
+            const perType = isGK ? 3 : 2;
+            const items = buildFromType(ch, t, perType);
+            pool.push(...items.slice(0, perType));
+          } else {
+            const items = buildFromType(ch, t, 3);
+            const take = isGK ? 3 : 2;
+            items.slice(0, take).forEach(item => {
+              usedStatic.add(item.q);
+              pool.push(item);
+            });
+          }
         });
       });
-      pool = shuffle(pool);
+      // Top up to 40 questions cleanly using dynamic generators (avoiding duplicate static questions)
       while (pool.length < totalQ) {
-        const ch = pick(targetChapters);
-        const t = pick(ch.types);
-        pool.push(...buildFromType(ch, t, 1));
+        const pair = pick(dynamicTypes);
+        pool.push(...buildFromType(pair.ch, pair.t, 1));
       }
-      return pool.slice(0, totalQ);
+      return shuffle(pool).slice(0, totalQ);
     };
 
     launchQuiz({
       mode: 'exam',
-      title: isGK ? 'Đề Thi Thử Giữa Kỳ IT3420 (20 câu - 45 phút)' : 'Đề Thi Thử Cuối Kỳ IT3420 (25 câu - 60 phút)',
+      title: isGK ? 'Đề Thi Thử Giữa Kỳ IT3420 (40 câu - 60 phút)' : 'Đề Thi Thử Cuối Kỳ IT3420 (40 câu - 75 phút)',
       subtitle: isGK ? 'Phạm vi: Chương 1 – Chương 4 (Mạch điện, Diode, BJT, Op-Amp).' : 'Phạm vi: Toàn bộ Chương 1 – Chương 6 (kèm Boole, Karnaugh, MUX, Flip-Flop, Bộ đếm).',
       questions: gen(),
       regenFn: gen,
@@ -2686,8 +2729,10 @@
     state.checked = new Array(questions.length).fill(false);
     state.isCorrect = new Array(questions.length).fill(null);
     state.flagged = new Array(questions.length).fill(false);
+    state.drillCount = new Array(questions.length).fill(1);
     state.examSubmitted = false;
     state.regenFn = regenFn;
+    state.examDurationSec = durationSec;
 
     $('quizTitle').textContent = title;
     $('quizSubtitle').textContent = subtitle;
@@ -2696,11 +2741,14 @@
     if (mode === 'exam') {
       $('timerBox').classList.remove('hidden');
       $('btnSubmitExam').classList.remove('hidden');
+      $('btnRegenSet').classList.remove('hidden');
       $('btnCheckAnswer').classList.add('hidden');
+      $('btnRegenQuestion').classList.add('hidden');
       startTimer(durationSec);
     } else {
       $('timerBox').classList.add('hidden');
       $('btnSubmitExam').classList.add('hidden');
+      $('btnRegenSet').classList.add('hidden');
       $('btnCheckAnswer').classList.remove('hidden');
       stopTimer();
     }
@@ -2772,6 +2820,15 @@
     $('qNumber').textContent = `Câu ${i + 1} / ${state.currentSet.length}`;
     $('qTypeTag').textContent = q.typeName;
     $('qSourceTag').textContent = `Nguồn: ${q.source}`;
+    const canDrill = state.mode === 'practice' && q._typeObj && q._typeObj.dynamic;
+    $('btnRegenQuestion').classList.toggle('hidden', !canDrill);
+    const drillNum = state.drillCount[i] || 1;
+    if (canDrill && drillNum > 1) {
+      $('qDrillTag').textContent = `🔄 Số liệu lần ${drillNum}`;
+      $('qDrillTag').classList.remove('hidden');
+    } else {
+      $('qDrillTag').classList.add('hidden');
+    }
     $('qText').innerHTML = `<p>${q.q}</p>`;
 
     if (q.diagram) {
@@ -2897,6 +2954,27 @@
     renderPalette();
   }
 
+  function regenCurrentQuestion() {
+    const i = state.currentIndex;
+    const oldQ = state.currentSet[i];
+    if (!oldQ || !oldQ._typeObj || !oldQ._typeObj.dynamic) return;
+    let fresh = makeDynamicItem(oldQ._typeObj, oldQ._variant);
+    for (let tries = 0; tries < 6 && fresh.q === oldQ.q; tries++) {
+      fresh = makeDynamicItem(oldQ._typeObj, oldQ._variant);
+    }
+    state.currentSet[i] = fresh;
+    state.answers[i] = null;
+    state.checked[i] = false;
+    state.isCorrect[i] = null;
+    state.drillCount[i] = (state.drillCount[i] || 1) + 1;
+    renderQuestion();
+    renderPalette();
+    if (fresh.type !== 'mcq') {
+      const inp = $('qTextInput');
+      if (inp) inp.focus();
+    }
+  }
+
   function submitExam() {
     if (state.examSubmitted) return;
     stopTimer();
@@ -2965,6 +3043,7 @@
   $('btnFinal').onclick = () => startMockExam('ck');
 
   $('btnCheckAnswer').onclick = checkCurrentPractice;
+  $('btnRegenQuestion').onclick = regenCurrentQuestion;
   $('btnNextQuestion').onclick = () => {
     if (state.currentIndex < state.currentSet.length - 1) {
       state.currentIndex++;
@@ -2999,7 +3078,7 @@
         subtitle: state.quizSubtitle,
         questions: state.regenFn(),
         regenFn: state.regenFn,
-        durationSec: state.mode === 'exam' ? (state.currentSet.length === 20 ? 45 * 60 : 60 * 60) : 0
+        durationSec: state.mode === 'exam' ? state.examDurationSec : 0
       });
     }
   };
